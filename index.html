@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stellar Drift Radio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(ellipse at center, #0a0a23 0%, #000 100%);
+      color: #cce6ff;
+      overflow-x: hidden;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    body.light {
+      background: radial-gradient(ellipse at center, #ffffff, #ccdfff);
+      color: #002244;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: rgba(0, 0, 0, 0.7);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    }
+
+    body.light header {
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 20px rgba(0, 100, 255, 0.3);
+    }
+
+    header h1 {
+      font-size: 3rem;
+      letter-spacing: 3px;
+      color: #00ffff;
+      margin-bottom: 0.2rem;
+    }
+
+    body.light header h1 {
+      color: #0044ff;
+    }
+
+    header p {
+      font-style: italic;
+      color: #7fd6d6;
+    }
+
+    body.light header p {
+      color: #333;
+    }
+
+    .toggle-container {
+      text-align: center;
+      margin: 1rem;
+    }
+
+    .toggle-container button {
+      margin: 0 1rem;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background-color: #00ffff44;
+      color: white;
+      transition: background 0.3s;
+    }
+
+    body.light .toggle-container button {
+      background-color: #0044ff44;
+      color: #000;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .cd {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #00ffff44;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 1rem;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    }
+
+    body.light .cd {
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid #0044ff44;
+      box-shadow: 0 0 20px rgba(0, 100, 255, 0.2);
+    }
+
+    .cd h2 {
+      margin-top: 0;
+      color: #00ffff;
+    }
+
+    body.light .cd h2 {
+      color: #0044ff;
+    }
+
+    .cd-time {
+      font-size: 0.9rem;
+      color: #aaa;
+      margin-bottom: 1rem;
+    }
+
+    .track {
+      display: flex;
+      flex-direction: column;
+      margin: 0.5rem 0;
+      padding: 0.5rem;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 5px;
+    }
+
+    .track img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+    .track-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .track-name {
+      flex-grow: 1;
+    }
+
+    .track-time {
+      font-size: 0.8rem;
+      margin-left: 1rem;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Stellar Drift Radio</h1>
+    <p>Cosmic Lo-Fi Journeys from Across the Stars</p>
+  </header>
+  <div class="toggle-container">
+    <button onclick="toggleMode()">Toggle Light/Dark Mode</button>
+    <button onclick="shuffleAllTracks()">Shuffle</button>
+    <button onclick="repeatAllTracks()">Repeat</button>
+  </div>
+  <main>
+    <div class="cd">
+      <h2>Orbit Lounge</h2>
+      <div class="cd-time">Total Time: 15:52</div>
+      <div class="track">
+        <img src="img/Starlight_Lounge.jpeg" width="280", height="300" alt="Starlight Lounge">
+        <div class="track-top">
+          <div class="track-name">Starlight Lounge</div>
+          <div class="track-time">2:24</div>
+        </div>
+        <audio controls src="audio/Starlight Lounge.mp3"></audio>
+      </div>
+      <div class="track">
+        <img src="img/Moonlight_Static.jpeg" width="280", height="300" alt="Moonlight Static">
+        <div class="track-top">
+          <div class="track-name">Moonlight Static</div>
+          <div class="track-time">3:20</div>
+        </div>
+        <audio controls src="audio/Moonlight Static.mp3"></audio>
+      </div>
+      <div class="track">
+        <img src="img/Solar_Flare_Fade.jpeg" width="280", height="300" alt="Solar Flare Fade">
+        <div class="track-top">
+          <div class="track-name">Solar Flare Fade</div>
+          <div class="track-time">2:51</div>
+        </div>
+        <audio controls src="audio/Solar Flare Fade.mp3"></audio>
+      </div>
+      <div class="track">
+        <img src="img/Echoes_on_Europa.jpeg" width="280", height="300" alt="Echoes on Europa">
+        <div class="track-top">
+          <div class="track-name">Echoes on Europa</div>
+          <div class="track-time">3:17</div>
+        </div>
+        <audio controls src="audio/Echoes on Europa.mp3"></audio>
+      </div>
+      <div class="track">
+        <img src="img/Beauty's_Embrace.jpeg" width="280", height="300" alt="Beauty's Embrace">
+        <div class="track-top">
+          <div class="track-name">Beauty's Embrace</div>
+          <div class="track-time">4:00</div>
+        </div>
+        <audio controls src="audio/Beauty's Embrace.mp3"></audio>
+      </div>
+    </div>
+
+    <div class="cd">
+      <h2>Nebula Nights</h2>
+      <div class="cd-time">Total Time: 14:41</div>
+      <div class="track">
+        <img src="img/Andromeda_Drizzle.jpeg" width="280", height="300" alt="Andromeda Drizzle">
+        <div class="track-top">
+          <div class="track-name">Andromeda Drizzle</div>
+          <div class="track-time">2:58</div>
+        </div>
+        <audio controls src="audio/Andromeda Drizzle.mp3"></audio>
+      </div>
+      <div class="track">
+        <img src="img/Quantum_Breeze.jpeg" width="280", height="300" alt="Quantum Breeze">
+        <div class="track-top">
+          <div class="track-name">Quantum Breeze</div>
+          <div class="track-time">2:43</div>
+        </div>
+        <audio controls src="audio/Quantum Breeze.mp3"></audio>
+      </div>
+      <div class="track">
+        <img src="img/Plasma_Flow.jpeg" width="280", height="300" alt="Plasma Flow">
+        <div class="track-top">
+          <div class="track-name">Plasma Flow</div>
+          <div class="track-time">2:29</div>
+        </div>
+        <audio controls src="audio/Plasma Flow.mp3"></audio>
+      </div>
+      <div class="track">
+        <img src="img/Plasma_Flow.jpeg" width="280", height="300" alt="Plasma Flow">
+        <div class="track-top">
+          <div class="track-name">Interstellar Daydream</div>
+          <div class="track-time">3:55</div>
+        </div>
+        <audio controls src="audio/Interstellar Daydream.mp3"></audio>
+      </div>
+      <div class="track">
+        <img src="img/Saturn's_Lullaby.jpeg" width="280", height="300" alt="Saturn's Lullaby">
+        <div class="track-top">
+          <div class="track-name">Saturn's Lullaby</div>
+          <div class="track-time">2:36</div>
+        </div>
+        <audio controls src="audio/Saturn's Lullaby.mp3"></audio>
+      </div>
+    </div>
+  </main>
+  <script>
+    function toggleMode() {
+      document.body.classList.toggle('light');
+    }
+
+    function shuffleAllTracks() {
+      const tracks = Array.from(document.querySelectorAll('audio'));
+      const shuffled = tracks.sort(() => 0.5 - Math.random());
+      shuffled.forEach(audio => {
+        audio.pause();
+        audio.currentTime = 0;
+      });
+      if (shuffled.length > 0) {
+        shuffled[0].play();
+      }
+    }
+
+    function repeatAllTracks() {
+      const tracks = document.querySelectorAll('audio');
+      tracks.forEach(audio => {
+        audio.loop = true;
+      });
+    }
+  </script>
+</body>
+</html>
